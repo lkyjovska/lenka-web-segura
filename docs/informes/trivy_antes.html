@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <style>
+      * {
+        font-family: Arial, Helvetica, sans-serif;
+      }
+      h1 {
+        text-align: center;
+      }
+      .group-header th {
+        font-size: 200%;
+      }
+      .sub-header th {
+        font-size: 150%;
+      }
+      table, th, td {
+        border: 1px solid black;
+        border-collapse: collapse;
+        white-space: nowrap;
+        padding: .3em;
+      }
+      table {
+        margin: 0 auto;
+      }
+      .severity {
+        text-align: center;
+        font-weight: bold;
+        color: #fafafa;
+      }
+      .severity-LOW .severity { background-color: #5fbb31; }
+      .severity-MEDIUM .severity { background-color: #e9c600; }
+      .severity-HIGH .severity { background-color: #ff8800; }
+      .severity-CRITICAL .severity { background-color: #e40000; }
+      .severity-UNKNOWN .severity { background-color: #747474; }
+      .severity-LOW { background-color: #5fbb3160; }
+      .severity-MEDIUM { background-color: #e9c60060; }
+      .severity-HIGH { background-color: #ff880060; }
+      .severity-CRITICAL { background-color: #e4000060; }
+      .severity-UNKNOWN { background-color: #74747460; }
+      table tr td:first-of-type {
+        font-weight: bold;
+      }
+      .links a,
+      .links[data-more-links=on] a {
+        display: block;
+      }
+      .links[data-more-links=off] a:nth-of-type(1n+5) {
+        display: none;
+      }
+      a.toggle-more-links { cursor: pointer; }
+    </style>
+    <title>lkyj004/lenka-web:1.2 (alpine 3.24.4) - Trivy Report - 2026-11-30 15:37:36.289339716 +0000 UTC m=+11.011694417 </title>
+    <script>
+      window.onload = function() {
+        document.querySelectorAll('td.links').forEach(function(linkCell) {
+          var links = [].concat.apply([], linkCell.querySelectorAll('a'));
+          [].sort.apply(links, function(a, b) {
+            return a.href > b.href ? 1 : -1;
+          });
+          links.forEach(function(link, idx) {
+            if (links.length > 3 && 3 === idx) {
+              var toggleLink = document.createElement('a');
+              toggleLink.innerText = "Toggle more links";
+              toggleLink.href = "#toggleMore";
+              toggleLink.setAttribute("class", "toggle-more-links");
+              linkCell.appendChild(toggleLink);
+            }
+            linkCell.appendChild(link);
+          });
+        });
+        document.querySelectorAll('a.toggle-more-links').forEach(function(toggleLink) {
+          toggleLink.onclick = function() {
+            var expanded = toggleLink.parentElement.getAttribute("data-more-links");
+            toggleLink.parentElement.setAttribute("data-more-links", "on" === expanded ? "off" : "on");
+            return false;
+          };
+        });
+      };
+    </script>
+  </head>
+  <body>
+    <h1>lkyj004/lenka-web:1.2 (alpine 3.24.4) - Trivy Report - 2026-11-30 15:37:36.289398657 +0000 UTC m=+11.011753372</h1>
+    <table>
+      <tr class="group-header"><th colspan="6">alpine</th></tr>
+      <tr class="sub-header">
+        <th>Package</th>
+        <th>Vulnerability ID</th>
+        <th>Severity</th>
+        <th>Installed Version</th>
+        <th>Fixed Version</th>
+        <th>Links</th>
+      </tr>
+      <tr class="severity-HIGH">
+        <td class="pkg-name">libxml2</td>
+        <td>CVE-2026-11979</td>
+        <td class="severity">HIGH</td>
+        <td class="pkg-version">2.13.9-r3</td>
+        <td>2.13.9-r5</td>
+        <td class="links" data-more-links="off">
+          <a href="https://access.redhat.com/errata/RHSA-2026:98468">https://access.redhat.com/errata/RHSA-2026:98468</a>
+          <a href="https://access.redhat.com/security/cve/CVE-2026-11979">https://access.redhat.com/security/cve/CVE-2026-11979</a>
+          <a href="https://bugzilla.redhat.com/2491354">https://bugzilla.redhat.com/2491354</a>
+          <a href="https://bugzilla.redhat.com/2494191">https://bugzilla.redhat.com/2494191</a>
+          <a href="https://bugzilla.redhat.com/2528986">https://bugzilla.redhat.com/2528986</a>
+          <a href="https://bugzilla.redhat.com/2528987">https://bugzilla.redhat.com/2528987</a>
+          <a href="https://bugzilla.redhat.com/2528989">https://bugzilla.redhat.com/2528989</a>
+          <a href="https://bugzilla.redhat.com/2528990">https://bugzilla.redhat.com/2528990</a>
+          <a href="https://bugzilla.redhat.com/2528992">https://bugzilla.redhat.com/2528992</a>
+          <a href="https://bugzilla.redhat.com/2529697">https://bugzilla.redhat.com/2529697</a>
+          <a href="https://bugzilla.redhat.com/show_bug.cgi?id=2491354">https://bugzilla.redhat.com/show_bug.cgi?id=2491354</a>
+          <a href="https://bugzilla.redhat.com/show_bug.cgi?id=2494191">https://bugzilla.redhat.com/show_bug.cgi?id=2494191</a>
+          <a href="https://bugzilla.redhat.com/show_bug.cgi?id=2528986">https://bugzilla.redhat.com/show_bug.cgi?id=2528986</a>
+          <a href="https://bugzilla.redhat.com/show_bug.cgi?id=2528987">https://bugzilla.redhat.com/show_bug.cgi?id=2528987</a>
+          <a href="https://bugzilla.redhat.com/show_bug.cgi?id=2528989">https://bugzilla.redhat.com/show_bug.cgi?id=2528989</a>
+          <a href="https://bugzilla.redhat.com/show_bug.cgi?id=2528990">https://bugzilla.redhat.com/show_bug.cgi?id=2528990</a>
+          <a href="https://bugzilla.redhat.com/show_bug.cgi?id=2528992">https://bugzilla.redhat.com/show_bug.cgi?id=2528992</a>
+          <a href="https://bugzilla.redhat.com/show_bug.cgi?id=2529697">https://bugzilla.redhat.com/show_bug.cgi?id=2529697</a>
+          <a href="https://cert.pl/en/posts/2026/06/CVE-2026-11979">https://cert.pl/en/posts/2026/06/CVE-2026-11979</a>
+          <a href="https://creativecommons.org/licenses/by/4.0/">https://creativecommons.org/licenses/by/4.0/</a>
+          <a href="https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-11979">https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-11979</a>
+          <a href="https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-6653">https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-6653</a>
+          <a href="https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-74860">https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-74860</a>
+          <a href="https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-86138">https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-86138</a>
+          <a href="https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-86140">https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-86140</a>
+          <a href="https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-86142">https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-86142</a>
+          <a href="https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-86143">https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-86143</a>
+          <a href="https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-86144">https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-86144</a>
+          <a href="https://errata.almalinux.org/9/ALSA-2026-98468.html">https://errata.almalinux.org/9/ALSA-2026-98468.html</a>
+          <a href="https://errata.rockylinux.org/RLSA-2026:98468">https://errata.rockylinux.org/RLSA-2026:98468</a>
+          <a href="https://gitlab.gnome.org/GNOME/libxml2/-/commit/c2e233fc1b341685fc99621b2768b503f777a72e">https://gitlab.gnome.org/GNOME/libxml2/-/commit/c2e233fc1b341685fc99621b2768b503f777a72e</a>
+          <a href="https://linux.oracle.com/cve/CVE-2026-11979.html">https://linux.oracle.com/cve/CVE-2026-11979.html</a>
+          <a href="https://linux.oracle.com/errata/ELSA-2026-98572.html">https://linux.oracle.com/errata/ELSA-2026-98572.html</a>
+          <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-11979">https://nvd.nist.gov/vuln/detail/CVE-2026-11979</a>
+          <a href="https://www.cve.org/CVERecord?id=CVE-2026-11979">https://www.cve.org/CVERecord?id=CVE-2026-11979</a>
+        </td>
+      </tr>
+      <tr class="severity-HIGH">
+        <td class="pkg-name">libxml2</td>
+        <td>CVE-2026-86138</td>
+        <td class="severity">HIGH</td>
+        <td class="pkg-version">2.13.9-r3</td>
+        <td>2.13.9-r4</td>
+        <td class="links" data-more-links="off">
+          <a href="https://access.redhat.com/errata/RHSA-2026:98468">https://access.redhat.com/errata/RHSA-2026:98468</a>
+          <a href="https://access.redhat.com/security/cve/CVE-2026-86138">https://access.redhat.com/security/cve/CVE-2026-86138</a>
+          <a href="https://bugzilla.redhat.com/2491354">https://bugzilla.redhat.com/2491354</a>
+          <a href="https://bugzilla.redhat.com/2494191">https://bugzilla.redhat.com/2494191</a>
+          <a href="https://bugzilla.redhat.com/2528986">https://bugzilla.redhat.com/2528986</a>
+          <a href="https://bugzilla.redhat.com/2528987">https://bugzilla.redhat.com/2528987</a>
+          <a href="https://bugzilla.redhat.com/2528989">https://bugzilla.redhat.com/2528989</a>
+          <a href="https://bugzilla.redhat.com/2528990">https://bugzilla.redhat.com/2528990</a>
+          <a href="https://bugzilla.redhat.com/2528992">https://bugzilla.redhat.com/2528992</a>
+          <a href="https://bugzilla.redhat.com/2529697">https://bugzilla.redhat.com/2529697</a>
+          <a href="https://bugzilla.redhat.com/show_bug.cgi?id=2491354">https://bugzilla.redhat.com/show_bug.cgi?id=2491354</a>
+          <a href="https://bugzilla.redhat.com/show_bug.cgi?id=2494191">https://bugzilla.redhat.com/show_bug.cgi?id=2494191</a>
+          <a href="https://bugzilla.redhat.com/show_bug.cgi?id=2528986">https://bugzilla.redhat.com/show_bug.cgi?id=2528986</a>
+          <a href="https://bugzilla.redhat.com/show_bug.cgi?id=2528987">https://bugzilla.redhat.com/show_bug.cgi?id=2528987</a>
+          <a href="https://bugzilla.redhat.com/show_bug.cgi?id=2528989">https://bugzilla.redhat.com/show_bug.cgi?id=2528989</a>
+          <a href="https://bugzilla.redhat.com/show_bug.cgi?id=2528990">https://bugzilla.redhat.com/show_bug.cgi?id=2528990</a>
+          <a href="https://bugzilla.redhat.com/show_bug.cgi?id=2528992">https://bugzilla.redhat.com/show_bug.cgi?id=2528992</a>
+          <a href="https://bugzilla.redhat.com/show_bug.cgi?id=2529697">https://bugzilla.redhat.com/show_bug.cgi?id=2529697</a>
+          <a href="https://creativecommons.org/licenses/by/4.0/">https://creativecommons.org/licenses/by/4.0/</a>
+          <a href="https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-11979">https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-11979</a>
+          <a href="https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-6653">https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-6653</a>
+          <a href="https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-74860">https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-74860</a>
+          <a href="https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-86138">https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-86138</a>
+          <a href="https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-86140">https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-86140</a>
+          <a href="https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-86142">https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-86142</a>
+          <a href="https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-86143">https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-86143</a>
+          <a href="https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-86144">https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-86144</a>
+          <a href="https://errata.almalinux.org/9/ALSA-2026-98468.html">https://errata.almalinux.org/9/ALSA-2026-98468.html</a>
+          <a href="https://errata.rockylinux.org/RLSA-2026:98468">https://errata.rockylinux.org/RLSA-2026:98468</a>
+          <a href="https://github.com/GNOME/libxml2/commit/a4cba4b5b5a8c42e155ed42d2d2a44955465a2e4">https://github.com/GNOME/libxml2/commit/a4cba4b5b5a8c42e155ed42d2d2a44955465a2e4</a>
+          <a href="https://github.com/GNOME/libxml2/compare/v2.15.3...v2.15.4">https://github.com/GNOME/libxml2/compare/v2.15.3...v2.15.4</a>
+          <a href="https://github.com/advisories/GHSA-v4gg-2cxp-fc23">https://github.com/advisories/GHSA-v4gg-2cxp-fc23</a>
+          <a href="https://linux.oracle.com/cve/CVE-2026-86138.html">https://linux.oracle.com/cve/CVE-2026-86138.html</a>
+          <a href="https://linux.oracle.com/errata/ELSA-2026-98468.html">https://linux.oracle.com/errata/ELSA-2026-98468.html</a>
+          <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-86138">https://nvd.nist.gov/vuln/detail/CVE-2026-86138</a>
+          <a href="https://ubuntu.com/security/notices/USN-8910-1">https://ubuntu.com/security/notices/USN-8910-1</a>
+          <a href="https://www.cve.org/CVERecord?id=CVE-2026-86138">https://www.cve.org/CVERecord?id=CVE-2026-86138</a>
+        </td>
+      </tr>
+      <tr class="severity-HIGH">
+        <td class="pkg-name">libxml2</td>
+        <td>CVE-2026-86139</td>
+        <td class="severity">HIGH</td>
+        <td class="pkg-version">2.13.9-r3</td>
+        <td>2.13.9-r4</td>
+        <td class="links" data-more-links="off">
+          <a href="https://access.redhat.com/security/cve/CVE-2026-86139">https://access.redhat.com/security/cve/CVE-2026-86139</a>
+          <a href="https://github.com/GNOME/libxml2/commit/8edbbdb09f24d26a2f900141fddc2b9d014f53b0">https://github.com/GNOME/libxml2/commit/8edbbdb09f24d26a2f900141fddc2b9d014f53b0</a>
+          <a href="https://github.com/GNOME/libxml2/compare/v2.15.3...v2.15.4">https://github.com/GNOME/libxml2/compare/v2.15.3...v2.15.4</a>
+          <a href="https://github.com/advisories/GHSA-xvw4-gjw8-rw38">https://github.com/advisories/GHSA-xvw4-gjw8-rw38</a>
+          <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-86139">https://nvd.nist.gov/vuln/detail/CVE-2026-86139</a>
+          <a href="https://ubuntu.com/security/notices/USN-8910-1">https://ubuntu.com/security/notices/USN-8910-1</a>
+          <a href="https://www.cve.org/CVERecord?id=CVE-2026-86139">https://www.cve.org/CVERecord?id=CVE-2026-86139</a>
+        </td>
+      </tr>
+      <tr class="severity-HIGH">
+        <td class="pkg-name">libxml2</td>
+        <td>CVE-2026-86140</td>
+        <td class="severity">HIGH</td>
+        <td class="pkg-version">2.13.9-r3</td>
+        <td>2.13.9-r4</td>
+        <td class="links" data-more-links="off">
+          <a href="https://access.redhat.com/errata/RHSA-2026:98468">https://access.redhat.com/errata/RHSA-2026:98468</a>
+          <a href="https://access.redhat.com/security/cve/CVE-2026-86140">https://access.redhat.com/security/cve/CVE-2026-86140</a>
+          <a href="https://bugzilla.redhat.com/2491354">https://bugzilla.redhat.com/2491354</a>
+          <a href="https://bugzilla.redhat.com/2494191">https://bugzilla.redhat.com/2494191</a>
+          <a href="https://bugzilla.redhat.com/2528986">https://bugzilla.redhat.com/2528986</a>
+          <a href="https://bugzilla.redhat.com/2528987">https://bugzilla.redhat.com/2528987</a>
+          <a href="https://bugzilla.redhat.com/2528989">https://bugzilla.redhat.com/2528989</a>
+          <a href="https://bugzilla.redhat.com/2528990">https://bugzilla.redhat.com/2528990</a>
+          <a href="https://bugzilla.redhat.com/2528992">https://bugzilla.redhat.com/2528992</a>
+          <a href="https://bugzilla.redhat.com/2529697">https://bugzilla.redhat.com/2529697</a>
+          <a href="https://bugzilla.redhat.com/show_bug.cgi?id=2491354">https://bugzilla.redhat.com/show_bug.cgi?id=2491354</a>
+          <a href="https://bugzilla.redhat.com/show_bug.cgi?id=2494191">https://bugzilla.redhat.com/show_bug.cgi?id=2494191</a>
+          <a href="https://bugzilla.redhat.com/show_bug.cgi?id=2528986">https://bugzilla.redhat.com/show_bug.cgi?id=2528986</a>
+          <a href="https://bugzilla.redhat.com/show_bug.cgi?id=2528987">https://bugzilla.redhat.com/show_bug.cgi?id=2528987</a>
+          <a href="https://bugzilla.redhat.com/show_bug.cgi?id=2528989">https://bugzilla.redhat.com/show_bug.cgi?id=2528989</a>
+          <a href="https://bugzilla.redhat.com/show_bug.cgi?id=2528990">https://bugzilla.redhat.com/show_bug.cgi?id=2528990</a>
+          <a href="https://bugzilla.redhat.com/show_bug.cgi?id=2528992">https://bugzilla.redhat.com/show_bug.cgi?id=2528992</a>
+          <a href="https://bugzilla.redhat.com/show_bug.cgi?id=2529697">https://bugzilla.redhat.com/show_bug.cgi?id=2529697</a>
+          <a href="https://creativecommons.org/licenses/by/4.0/">https://creativecommons.org/licenses/by/4.0/</a>
+          <a href="https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-11979">https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-11979</a>
+          <a href="https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-6653">https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-6653</a>
+          <a href="https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-74860">https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-74860</a>
+          <a href="https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-86138">https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-86138</a>
+          <a href="https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-86140">https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-86140</a>
+          <a href="https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-86142">https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-86142</a>
+          <a href="https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-86143">https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-86143</a>
+          <a href="https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-86144">https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-86144</a>
+          <a href="https://errata.almalinux.org/9/ALSA-2026-98468.html">https://errata.almalinux.org/9/ALSA-2026-98468.html</a>
+          <a href="https://errata.rockylinux.org/RLSA-2026:98468">https://errata.rockylinux.org/RLSA-2026:98468</a>
+          <a href="https://github.com/GNOME/libxml2/commit/d1686f91dbda141a752200419d35639fd6b38340">https://github.com/GNOME/libxml2/commit/d1686f91dbda141a752200419d35639fd6b38340</a>
+          <a href="https://github.com/GNOME/libxml2/compare/v2.15.3...v2.15.4">https://github.com/GNOME/libxml2/compare/v2.15.3...v2.15.4</a>
+          <a href="https://github.com/advisories/GHSA-6wmc-mmch-49h7">https://github.com/advisories/GHSA-6wmc-mmch-49h7</a>
+          <a href="https://linux.oracle.com/cve/CVE-2026-86140.html">https://linux.oracle.com/cve/CVE-2026-86140.html</a>
+          <a href="https://linux.oracle.com/errata/ELSA-2026-98572.html">https://linux.oracle.com/errata/ELSA-2026-98572.html</a>
+          <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-86140">https://nvd.nist.gov/vuln/detail/CVE-2026-86140</a>
+          <a href="https://ubuntu.com/security/notices/USN-8787-1">https://ubuntu.com/security/notices/USN-8787-1</a>
+          <a href="https://www.cve.org/CVERecord?id=CVE-2026-86140">https://www.cve.org/CVERecord?id=CVE-2026-86140</a>
+        </td>
+      </tr>
+      <tr class="severity-HIGH">
+        <td class="pkg-name">libxml2</td>
+        <td>CVE-2026-86142</td>
+        <td class="severity">HIGH</td>
+        <td class="pkg-version">2.13.9-r3</td>
+        <td>2.13.9-r4</td>
+        <td class="links" data-more-links="off">
+          <a href="https://access.redhat.com/errata/RHSA-2026:98468">https://access.redhat.com/errata/RHSA-2026:98468</a>
+          <a href="https://access.redhat.com/security/cve/CVE-2026-86142">https://access.redhat.com/security/cve/CVE-2026-86142</a>
+          <a href="https://bugzilla.redhat.com/2491354">https://bugzilla.redhat.com/2491354</a>
+          <a href="https://bugzilla.redhat.com/2494191">https://bugzilla.redhat.com/2494191</a>
+          <a href="https://bugzilla.redhat.com/2528986">https://bugzilla.redhat.com/2528986</a>
+          <a href="https://bugzilla.redhat.com/2528987">https://bugzilla.redhat.com/2528987</a>
+          <a href="https://bugzilla.redhat.com/2528989">https://bugzilla.redhat.com/2528989</a>
+          <a href="https://bugzilla.redhat.com/2528990">https://bugzilla.redhat.com/2528990</a>
+          <a href="https://bugzilla.redhat.com/2528992">https://bugzilla.redhat.com/2528992</a>
+          <a href="https://bugzilla.redhat.com/2529697">https://bugzilla.redhat.com/2529697</a>
+          <a href="https://bugzilla.redhat.com/show_bug.cgi?id=2491354">https://bugzilla.redhat.com/show_bug.cgi?id=2491354</a>
+          <a href="https://bugzilla.redhat.com/show_bug.cgi?id=2494191">https://bugzilla.redhat.com/show_bug.cgi?id=2494191</a>
+          <a href="https://bugzilla.redhat.com/show_bug.cgi?id=2528986">https://bugzilla.redhat.com/show_bug.cgi?id=2528986</a>
+          <a href="https://bugzilla.redhat.com/show_bug.cgi?id=2528987">https://bugzilla.redhat.com/show_bug.cgi?id=2528987</a>
+          <a href="https://bugzilla.redhat.com/show_bug.cgi?id=2528989">https://bugzilla.redhat.com/show_bug.cgi?id=2528989</a>
+          <a href="https://bugzilla.redhat.com/show_bug.cgi?id=2528990">https://bugzilla.redhat.com/show_bug.cgi?id=2528990</a>
+          <a href="https://bugzilla.redhat.com/show_bug.cgi?id=2528992">https://bugzilla.redhat.com/show_bug.cgi?id=2528992</a>
+          <a href="https://bugzilla.redhat.com/show_bug.cgi?id=2529697">https://bugzilla.redhat.com/show_bug.cgi?id=2529697</a>
+          <a href="https://creativecommons.org/licenses/by/4.0/">https://creativecommons.org/licenses/by/4.0/</a>
+          <a href="https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-11979">https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-11979</a>
+          <a href="https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-6653">https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-6653</a>
+          <a href="https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-74860">https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-74860</a>
+          <a href="https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-86138">https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-86138</a>
+          <a href="https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-86140">https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-86140</a>
+          <a href="https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-86142">https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-86142</a>
+          <a href="https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-86143">https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-86143</a>
+          <a href="https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-86144">https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-86144</a>
+          <a href="https://errata.almalinux.org/9/ALSA-2026-98468.html">https://errata.almalinux.org/9/ALSA-2026-98468.html</a>
+          <a href="https://errata.rockylinux.org/RLSA-2026:98468">https://errata.rockylinux.org/RLSA-2026:98468</a>
+          <a href="https://github.com/GNOME/libxml2/commit/6b3a736c0edc74ceec3d82f5252499d7911b3a58">https://github.com/GNOME/libxml2/commit/6b3a736c0edc74ceec3d82f5252499d7911b3a58</a>
+          <a href="https://github.com/GNOME/libxml2/compare/v2.15.3...v2.15.4">https://github.com/GNOME/libxml2/compare/v2.15.3...v2.15.4</a>
+          <a href="https://github.com/advisories/GHSA-499q-6rmh-w6p7">https://github.com/advisories/GHSA-499q-6rmh-w6p7</a>
+          <a href="https://gitlab.gnome.org/GNOME/libxml2/-/work_items/1113">https://gitlab.gnome.org/GNOME/libxml2/-/work_items/1113</a>
+          <a href="https://linux.oracle.com/cve/CVE-2026-86142.html">https://linux.oracle.com/cve/CVE-2026-86142.html</a>
+          <a href="https://linux.oracle.com/errata/ELSA-2026-98572.html">https://linux.oracle.com/errata/ELSA-2026-98572.html</a>
+          <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-86142">https://nvd.nist.gov/vuln/detail/CVE-2026-86142</a>
+          <a href="https://ubuntu.com/security/notices/USN-8910-1">https://ubuntu.com/security/notices/USN-8910-1</a>
+          <a href="https://www.cve.org/CVERecord?id=CVE-2026-86142">https://www.cve.org/CVERecord?id=CVE-2026-86142</a>
+        </td>
+      </tr>
+      <tr class="severity-HIGH">
+        <td class="pkg-name">libxml2</td>
+        <td>CVE-2026-86143</td>
+        <td class="severity">HIGH</td>
+        <td class="pkg-version">2.13.9-r3</td>
+        <td>2.13.9-r4</td>
+        <td class="links" data-more-links="off">
+          <a href="https://access.redhat.com/errata/RHSA-2026:98468">https://access.redhat.com/errata/RHSA-2026:98468</a>
+          <a href="https://access.redhat.com/security/cve/CVE-2026-86143">https://access.redhat.com/security/cve/CVE-2026-86143</a>
+          <a href="https://bugzilla.redhat.com/2491354">https://bugzilla.redhat.com/2491354</a>
+          <a href="https://bugzilla.redhat.com/2494191">https://bugzilla.redhat.com/2494191</a>
+          <a href="https://bugzilla.redhat.com/2528986">https://bugzilla.redhat.com/2528986</a>
+          <a href="https://bugzilla.redhat.com/2528987">https://bugzilla.redhat.com/2528987</a>
+          <a href="https://bugzilla.redhat.com/2528989">https://bugzilla.redhat.com/2528989</a>
+          <a href="https://bugzilla.redhat.com/2528990">https://bugzilla.redhat.com/2528990</a>
+          <a href="https://bugzilla.redhat.com/2528992">https://bugzilla.redhat.com/2528992</a>
+          <a href="https://bugzilla.redhat.com/2529697">https://bugzilla.redhat.com/2529697</a>
+          <a href="https://bugzilla.redhat.com/show_bug.cgi?id=2491354">https://bugzilla.redhat.com/show_bug.cgi?id=2491354</a>
+          <a href="https://bugzilla.redhat.com/show_bug.cgi?id=2494191">https://bugzilla.redhat.com/show_bug.cgi?id=2494191</a>
+          <a href="https://bugzilla.redhat.com/show_bug.cgi?id=2528986">https://bugzilla.redhat.com/show_bug.cgi?id=2528986</a>
+          <a href="https://bugzilla.redhat.com/show_bug.cgi?id=2528987">https://bugzilla.redhat.com/show_bug.cgi?id=2528987</a>
+          <a href="https://bugzilla.redhat.com/show_bug.cgi?id=2528989">https://bugzilla.redhat.com/show_bug.cgi?id=2528989</a>
+          <a href="https://bugzilla.redhat.com/show_bug.cgi?id=2528990">https://bugzilla.redhat.com/show_bug.cgi?id=2528990</a>
+          <a href="https://bugzilla.redhat.com/show_bug.cgi?id=2528992">https://bugzilla.redhat.com/show_bug.cgi?id=2528992</a>
+          <a href="https://bugzilla.redhat.com/show_bug.cgi?id=2529697">https://bugzilla.redhat.com/show_bug.cgi?id=2529697</a>
+          <a href="https://creativecommons.org/licenses/by/4.0/">https://creativecommons.org/licenses/by/4.0/</a>
+          <a href="https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-11979">https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-11979</a>
+          <a href="https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-6653">https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-6653</a>
+          <a href="https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-74860">https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-74860</a>
+          <a href="https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-86138">https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-86138</a>
+          <a href="https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-86140">https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-86140</a>
+          <a href="https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-86142">https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-86142</a>
+          <a href="https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-86143">https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-86143</a>
+          <a href="https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-86144">https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-86144</a>
+          <a href="https://errata.almalinux.org/9/ALSA-2026-98468.html">https://errata.almalinux.org/9/ALSA-2026-98468.html</a>
+          <a href="https://errata.rockylinux.org/RLSA-2026:98468">https://errata.rockylinux.org/RLSA-2026:98468</a>
+          <a href="https://github.com/GNOME/libxml2/commit/90f293ba74d28b1d570920382e707586f68ebf35">https://github.com/GNOME/libxml2/commit/90f293ba74d28b1d570920382e707586f68ebf35</a>
+          <a href="https://github.com/GNOME/libxml2/compare/v2.15.3...v2.15.4">https://github.com/GNOME/libxml2/compare/v2.15.3...v2.15.4</a>
+          <a href="https://github.com/advisories/GHSA-r2q6-6v35-773j">https://github.com/advisories/GHSA-r2q6-6v35-773j</a>
+          <a href="https://gitlab.gnome.org/GNOME/libxml2/-/work_items/1111">https://gitlab.gnome.org/GNOME/libxml2/-/work_items/1111</a>
+          <a href="https://linux.oracle.com/cve/CVE-2026-86143.html">https://linux.oracle.com/cve/CVE-2026-86143.html</a>
+          <a href="https://linux.oracle.com/errata/ELSA-2026-98572.html">https://linux.oracle.com/errata/ELSA-2026-98572.html</a>
+          <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-86143">https://nvd.nist.gov/vuln/detail/CVE-2026-86143</a>
+          <a href="https://ubuntu.com/security/notices/USN-8910-1">https://ubuntu.com/security/notices/USN-8910-1</a>
+          <a href="https://www.cve.org/CVERecord?id=CVE-2026-86143">https://www.cve.org/CVERecord?id=CVE-2026-86143</a>
+        </td>
+      </tr>
+      <tr><th colspan="6">No Misconfigurations found</th></tr>
+    </table>
+  </body>
+</html>

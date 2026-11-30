@@ -1,0 +1,34 @@
+name: Trivy
+
+# Cuándo se ejecuta: en cada push a main, a mano desde la pestaña Actions
+# y cada lunes por la mañana, para detectar fallos nuevos aunque no cambie nada.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: "17 6 * * 1"
+
+permissions:
+  contents: read
+
+jobs:
+  escanear:
+    name: Construir y escanear la imagen
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar el repositorio
+        uses: actions/checkout@v4
+
+      - name: Construir la imagen con el Dockerfile
+        run: docker build -t lenka-web-segura:ci .
+
+      - name: Escanear con Trivy (falla si hay HIGH o CRITICAL con arreglo)
+        run: |
+          docker run --rm \
+            -v /var/run/docker.sock:/var/run/docker.sock \
+            aquasec/trivy:latest image \
+            --severity HIGH,CRITICAL \
+            --ignore-unfixed \
+            --exit-code 1 \
+            lenka-web-segura:ci

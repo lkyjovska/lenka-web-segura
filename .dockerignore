@@ -1,0 +1,7 @@
+# Solo index.html y el Dockerfile hacen falta para construir la imagen
+.git
+.github
+docs
+README.md
+*.html
+!index.html

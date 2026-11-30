@@ -1,0 +1,18 @@
+services:
+  lenka-web-segura:
+    image: lkyj004/lenka-web-segura:1.0
+    container_name: lenka-web-segura
+    restart: unless-stopped
+    read_only: true                 # el contenedor no puede modificar sus archivos
+    tmpfs:
+      - /tmp                        # única zona escribible, en memoria (nginx la necesita)
+    cap_drop:
+      - ALL                         # se le quitan todos los permisos especiales del kernel
+    security_opt:
+      - no-new-privileges:true      # no puede volverse root aunque lo intente
+    networks:
+      - proxy
+
+networks:
+  proxy:
+    external: true
