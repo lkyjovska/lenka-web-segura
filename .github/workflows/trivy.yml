@@ -18,17 +18,48 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Descargar el repositorio
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Construir la imagen con el Dockerfile
         run: docker build -t lenka-web-segura:ci .
 
       - name: Escanear con Trivy (falla si hay HIGH o CRITICAL con arreglo)
+        id: trivy
         run: |
+          set -o pipefail
           docker run --rm \
             -v /var/run/docker.sock:/var/run/docker.sock \
             aquasec/trivy:latest image \
+            --quiet \
             --severity HIGH,CRITICAL \
             --ignore-unfixed \
             --exit-code 1 \
-            lenka-web-segura:ci
+            lenka-web-segura:ci | tee informe.txt
+
+      - name: Publicar el resumen en la página del escaneo
+        if: always()
+        run: |
+          if [ "${{ steps.trivy.outcome }}" = "success" ]; then
+            ESTADO="✅ **Sin vulnerabilidades HIGH ni CRITICAL.** La imagen se puede publicar."
+          else
+            ESTADO="❌ **Trivy ha encontrado vulnerabilidades graves.** Hay que reconstruir la imagen con los parches nuevos."
+          fi
+          {
+            echo "## 🛡️ Resultado de Trivy"
+            echo ""
+            echo "$ESTADO"
+            echo ""
+            echo "| Dato | Valor |"
+            echo "|---|---|"
+            echo "| Imagen | \`lenka-web-segura\` (construida con el Dockerfile de este commit) |"
+            echo "| Gravedad revisada | HIGH y CRITICAL |"
+            echo "| Motivo del escaneo | \`${{ github.event_name }}\` |"
+            echo "| Fecha | $(date -u '+%d/%m/%Y %H:%M UTC') |"
+            echo ""
+            echo "<details><summary>Informe completo de Trivy</summary>"
+            echo ""
+            echo '```'
+            cat informe.txt 2>/dev/null || echo "(sin informe)"
+            echo '```'
+            echo "</details>"
+          } >> "$GITHUB_STEP_SUMMARY"
